@@ -1,0 +1,13 @@
+---
+import fellowship from '../data/fellowship.json'
+
+interface Props {
+  class?: string
+}
+
+const { class: extra = '' } = Astro.props
+const base = 'inline-block px-8 py-3 rounded-full text-lg font-semibold shadow-md no-underline transition-colors text-center'
+---
+{fellowship.applyUrl
+  ? <a href={fellowship.applyUrl} target="_blank" rel="noopener" class={`${base} bg-vividTangerine text-gray-900 hover:bg-white hover:text-royalOrchid ${extra}`}>Apply now</a>
+  : <span class={`${base} bg-gray-300 text-gray-600 cursor-not-allowed ${extra}`} aria-disabled="true">Applications opening soon</span>}
