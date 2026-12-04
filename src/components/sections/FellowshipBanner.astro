@@ -1,0 +1,43 @@
+---
+import fellowship from '../../data/fellowship.json'
+import ApplyButton from '../ApplyButton.astro'
+
+const site = Astro.site
+const facts = [fellowship.dates, fellowship.format, fellowship.eligibility]
+---
+{fellowship.active && (
+  <section id="fellowship" class="w-full flex justify-center py-10 px-4">
+    <div class="max-w-5xl w-full rounded-2xl shadow-2xl overflow-hidden bg-gradient-to-br from-royalOrchid-dark via-royalOrchid to-royalOrchid-light text-white">
+      <div class="flex flex-col md:flex-row">
+        <div class="flex-1 px-6 sm:px-10 py-10">
+          <span class="inline-block px-3 py-1 mb-4 bg-vividTangerine text-gray-900 font-semibold rounded-full text-xs tracking-widest uppercase">
+            {fellowship.applyUrl ? 'Applications open' : 'Coming soon'}
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-wide mb-4">{fellowship.title}</h2>
+          <p class="text-lg font-light text-gray-100 mb-6 max-w-xl">
+            AI is shaping all aspects of our future, yet young people are constantly left out of the policy conversation.
+            Join a small working group, dig into a real AI policy problem, and produce a policy brief that Youth Tech Net
+            will publish and use in our submissions to Parliament.
+          </p>
+          <ul class="flex flex-wrap gap-2 mb-8">
+            {facts.map((f) => (
+              <li class="px-3 py-1 rounded-full border border-white border-opacity-40 text-sm">{f}</li>
+            ))}
+          </ul>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <ApplyButton />
+            <a href={`${site}fellowship`} class="inline-block px-8 py-3 rounded-full text-lg border border-white text-white no-underline text-center hover:bg-white hover:text-royalOrchid transition-colors">
+              Learn more
+            </a>
+          </div>
+          {fellowship.applyDeadline && (
+            <p class="mt-4 text-sm text-gray-200">Applications close {fellowship.applyDeadline}.</p>
+          )}
+        </div>
+        <div class="hidden md:flex md:w-1/3 items-center justify-center bg-white bg-opacity-10 p-8">
+          <img src={`${site}img/undraw_ai-research-assistant_cxx0.svg`} alt="" class="w-full max-w-xs" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+)}

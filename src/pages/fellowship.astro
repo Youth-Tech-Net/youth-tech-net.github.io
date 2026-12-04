@@ -1,0 +1,133 @@
+---
+import siteData from '../data/site.json'
+import fellowship from '../data/fellowship.json'
+import Footer from '../components/Footer.astro'
+import Head from '../components/Head.astro'
+import JS from '../components/JS.astro'
+import Navbar from '../components/Navbar.astro'
+import ApplyButton from '../components/ApplyButton.astro'
+import '../styles/global.css'
+
+const site = Astro.site
+
+const steps = [
+  {
+    title: 'Form a working group',
+    body: 'Team up with two to three other young people who care about the same issue area as you.'
+  },
+  {
+    title: 'Weekly in-depth meetings',
+    body: 'Meet online each week to share findings, work through the key policy challenges and possible solutions, and hear from policy area experts.'
+  },
+  {
+    title: 'Publish a policy brief',
+    body: 'Finish with a realistic, informed and actionable policy brief on a key AI policy issue.'
+  }
+]
+
+const outcomes = [
+  'Your policy brief published on the Youth Tech Net website',
+  'Your work shared online with other young people',
+  'Your recommendations used in Youth Tech Net submissions to Parliament',
+  'Practical AI policy experience to take into your professional and political life'
+]
+---
+<html lang={siteData.language}>
+  <Head title={`${fellowship.title} | ${siteData.author}`} />
+  <body class="font-sans text-gray-800 bg-gray-100">
+    <Navbar />
+
+    <header class="relative overflow-hidden w-full bg-gradient-to-br from-royalOrchid-dark via-royalOrchid to-royalOrchid-light text-white">
+      <div class="absolute inset-0" aria-hidden="true">
+        <!-- Cover on narrow screens; from 1280px wide keep the artwork at 1280px so the framing stays the same, with its own background colour filling the sides -->
+        <div class="w-full h-full bg-no-repeat bg-center bg-cover xl:bg-[length:1280px_auto]" style={`background-color: #213420; background-image: url('${site}img/fellowship/rooted-ii.jpg');`}></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-royalOrchid-dark/90 via-royalOrchid/75 to-royalOrchid-light/60"></div>
+      </div>
+      <div class="relative max-w-4xl mx-auto px-4 py-20 text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-wide mb-8">{fellowship.title}</h1>
+        <ul class="flex flex-wrap justify-center gap-2 mb-10">
+          {[fellowship.dates, fellowship.format, fellowship.eligibility].map((f) => (
+            <li class="px-4 py-1 rounded-full border border-white border-opacity-40">{f}</li>
+          ))}
+        </ul>
+        <ApplyButton />
+        {fellowship.applyDeadline && (
+          <p class="mt-4 text-sm text-gray-200">Applications close {fellowship.applyDeadline}.</p>
+        )}
+      </div>
+      <p class="relative text-right text-[10px] text-gray-200 px-4 pb-2">
+        Hanna Barakat &amp; Nothing Personal / <a href="https://betterimagesofai.org/images" target="_blank" rel="noopener" class="underline">Rooted II</a> /
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" class="underline">CC BY 4.0</a>
+      </p>
+    </header>
+
+    <main>
+      <section class="max-w-3xl mx-auto px-4 py-16 text-xl font-light text-gray-700 space-y-6">
+        <p>
+          <strong class="font-bold text-royalOrchid">AI is shaping all aspects of our future, yet young people are constantly left out of the policy conversation.</strong>
+        </p>
+        <p>
+          The Summer AI Policy Fellowship is designed to give young people aged 18–30 practical, AI policy-specific experience.
+        </p>
+        <p>
+          The fellowship will bring together a select group of motivated young people to build policy expertise in areas
+          concerning AI, such as privacy, liability, environmental policy, AI safety, education, and more.
+        </p>
+      </section>
+
+      <section class="bg-white py-16">
+        <div class="max-w-5xl mx-auto px-4">
+          <h2 class="text-3xl font-bold text-royalOrchid text-center mb-12">How it works</h2>
+          <ol class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {steps.map((s, i) => (
+              <li class="rounded-2xl border border-vanillaCustard-dark bg-vanillaCustard-light p-6 shadow">
+                <span class="flex items-center justify-center w-10 h-10 rounded-full bg-royalOrchid text-white font-bold mb-4">{i + 1}</span>
+                <h3 class="text-xl font-bold mb-2">{s.title}</h3>
+                <p class="text-gray-700">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="max-w-5xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold text-royalOrchid text-center mb-8">Possible issue areas</h2>
+        <ul class="flex flex-wrap justify-center gap-3">
+          {fellowship.issueAreas.map((a) => (
+            <li class="px-4 py-2 rounded-full bg-white border border-royalOrchid text-royalOrchid font-semibold shadow-sm">{a}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="bg-white py-16">
+        <div class="max-w-3xl mx-auto px-4">
+          <h2 class="text-3xl font-bold text-royalOrchid text-center mb-8">What happens to your work</h2>
+          <ul class="space-y-4 text-lg">
+            {outcomes.map((o) => (
+              <li class="flex gap-3">
+                <span class="text-vividTangerine font-bold" aria-hidden="true">→</span>
+                <span>{o}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="max-w-3xl mx-auto px-4 py-16 text-xl font-light text-gray-700 text-center">
+        <p class="mb-6">
+          Our aim is to equip more young people with AI policy experience, to bring young people into the conversation
+          around AI, and to prove that young people can and should be heard on the most pressing issue of our time.
+        </p>
+      </section>
+
+      <section id="apply" class="bg-gray-800 py-20 text-center px-4">
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-100 mb-4">Apply for the fellowship</h2>
+        <p class="text-lg text-gray-400 mb-8">Expressions of interest are open to young people aged 18–30 from any discipline.</p>
+        <ApplyButton />
+      </section>
+    </main>
+
+    <Footer />
+    <JS />
+  </body>
+</html>
